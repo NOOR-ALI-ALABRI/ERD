@@ -50,6 +50,18 @@ FROM ticket t
 WHERE u.department_id <> tm.department_id
 ORDER BY t.ticket_number;
 
+
+-- Task 6: Technicians Without Comments
+SELECT t.ticket_number, u.email AS technician_email
+FROM ticket_assignment ta
+         INNER JOIN ticket t ON ta.ticket_id = t.ticket_id
+         INNER JOIN [user] u ON ta.technician_id = u.user_id
+         LEFT JOIN ticket_comment c
+                   ON ta.ticket_id = c.ticket_id
+                       AND ta.technician_id = c.user_id
+WHERE c.comment_id IS NULL
+ORDER BY t.ticket_number, u.email;
+
 -- Task 7: Technicians Working on the Same Ticket
 SELECT a1.ticket_id,
        u1.email AS technician1,
